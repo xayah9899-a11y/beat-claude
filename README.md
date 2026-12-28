@@ -1,4 +1,4 @@
-![beat claude 宣传封面：在 Windows 和 macOS 上原生使用 Claude Desktop 和 Claude Code](assets/social-preview.png)
+[![beat claude 桌面软件免费使用，进 QQ 群 1134412536 领取卡密。点击查看激活步骤](assets/social-preview.png)](#free)
 
 # beat claude（打败claude）｜在自己的电脑上原生使用 Claude
 
