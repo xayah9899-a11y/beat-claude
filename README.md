@@ -2,19 +2,37 @@
 
 # beat claude（打败claude）｜在自己的电脑上原生使用 Claude
 
-**在 Windows 或 macOS 上，直接用官方 Claude Desktop 对话，在自己的项目目录里用 Claude Code 写代码。** 日常工作用的还是你熟悉的电脑、终端和编辑器，无需把项目搬到 VPS，也不用每天连远程桌面。
+**beat claude 桌面软件免费使用。QQ 搜索群号 `1134412536`，进群联系作者领取卡密。**
 
-我们提供本机环境配置和运行保护。首次配置时，我们可以按套餐远程协助你检查电脑和网络。配置完成后，你自己在本机使用 Claude，**beat claude 负责启动前检查、运行中监测和异常记录**。
+[下载 Windows / macOS 客户端 ↗](https://www.beatclaude.com/download?utm_source=github&utm_medium=referral&utm_campaign=beat_claude&utm_content=download) · [免费领卡与激活](#free) · [六篇技术教程](#guides) · [常见问题](docs/faq.md)
 
-[查看 Pro、Max、Ultra 套餐并咨询客服 ↗](https://www.beatclaude.com/products/8?utm_source=github&utm_medium=referral&utm_campaign=beat_claude&utm_content=readme)　·　[已有卡片，下载客户端 ↗](https://www.beatclaude.com/download?utm_source=github&utm_medium=referral&utm_campaign=beat_claude&utm_content=download)　·　[购买前常见问题](docs/faq.md)
+在自己的电脑上用官方 Claude Desktop 对话，在本机终端或编辑器里用 Claude Code 读项目、改代码、跑测试。项目留在原来的目录里，无需另租 VPS 或连接远程桌面。**beat claude 负责启动前检查、运行中监测和异常记录。**
 
-## 原生环境怎么配置？我们提供什么？
+免费卡密用于激活 beat claude，不包含 Claude 账号、订阅、API 额度、网络服务或一对一配置。已有 Claude 使用权限的读者可以直接从教程开始。
 
-以商城列出的 **Pro 一个月套餐**为例，交付内容包括 Claude Pro 账号、beat claude 桌面软件、住宅网络节点和一对一远程环境配置。Max、Ultra 的具体服务和期限请在下单前核对。
+<a id="guides"></a>
 
-1. **先确认你的使用场景。** 你用 Windows 还是 Mac？平时只开桌面端，还是也在终端、编辑器里跑 Claude Code？我们按实际用途确认软件、网络和权限要求。
-2. **在你的电脑上完成配置。** 用下单的商城账号登录 beat claude，阅读采集告知并激活卡片。进入「本机检测」，核对实测出口 IP 和卡片预设的 IP，在「环境配置」中查看时区、语言、浏览器等设置。首次「一键应用」前会备份相关设置。
-3. **一起验证日常使用流程。** 在「Claude 运行保护」中选择保护方式，确认能启动你要用的客户端，再看一次「拦截记录」，了解遇到异常时如何排查。
+## 六篇 Claude 技术教程
+
+1. **[2026 Claude Code 原生环境配置完整指南](docs/guides/native-setup.md)** · 在 Windows 或 macOS 安装、登录，用一个文本文件验证读写。
+2. **[Windows 如何在本机使用 Claude Code](docs/guides/windows.md)** · 用 PowerShell 完成一次练习，排查编辑器找不到命令的问题。
+3. **[Claude Desktop 和 Claude Code 有什么区别？](docs/guides/desktop-vs-code.md)** · 用同一个免运费需求对比聊天、桌面 Code 和终端。
+4. **[为什么浏览器正常，Claude Code 却连接失败？](docs/guides/connection-failed.md)** · 区分登录、代理、DNS、证书和服务故障。
+5. **[Claude 使用半年后的经验总结](docs/guides/six-months.md)** · 看懂异常记录，接着完成被中断的任务。
+6. **[Claude 网络环境自查清单](docs/guides/network-checklist.md)** · 换网、唤醒或连接异常时逐项检查，附可复制的群内求助模板。
+
+<a id="free"></a>
+
+## 免费领取卡密并激活
+
+1. 在 QQ 搜索群号 **`1134412536`**，进群联系作者，说明「我想领取 beat claude 免费卡密」。
+2. [注册或登录商城](https://www.beatclaude.com/)，将注册邮箱**私发给作者**，用于发放激活卡。请勿在群里公开邮箱或卡密，也不要向任何人提供密码或验证码。
+3. 阅读[权限和数据采集说明](docs/faq.md#permissions)，从[官网下载页](https://www.beatclaude.com/download?utm_source=github&utm_medium=referral&utm_campaign=beat_claude&utm_content=activation)选择对应系统。打开软件，点击「在浏览器中登录」，用收到卡片的同一商城账号授权。
+4. 在「选择卡片」中选中「可以激活」的卡片。阅读采集告知，确认接受后点「同意采集并激活」。没看到卡片时，先核对账号，再点「刷新」。
+
+**激活前请留意**，一张卡绑定一台电脑。激活后软件随系统登录自动启动，并定期向商城上报环境诊断信息。Windows 版需要管理员权限，会停用 Claude Cowork 后台服务，卸载不会自动恢复该服务。
+
+首次进入「本机检测」，核对商城检测到的出口 IP 与卡片预设是否一致。「环境配置」中可以查看时区、语言和浏览器等设置。使用公司设备请先确认管理要求。
 
 ## 配置好以后，每天怎么用？
 
@@ -50,16 +68,8 @@
 
 据团队统计，截至 **2026 年 12 月 28 日**，使用这套方案稳定运行的账号包括 **200+ Pro、50+ Max、20+ Ultra**。各账号使用时长不同，这组数字不能用于推算封号率。运行保护能处理检测到的网络异常，无法保证账号永不被封。
 
-## 下单前请确认
+## 需要帮助？
 
-- **设备与权限**。一张激活卡绑定一台电脑。激活后软件会随系统登录自动启动。Windows 版需要管理员权限，并会停用 Claude Cowork 后台服务。依赖 Cowork 或使用公司电脑的用户，请先确认兼容性。
-- **联网与隐私**。原生使用指客户端在本机运行，Claude 仍需联网。beat claude 会定期向商城上报网络和环境诊断信息，详见[权限与数据采集说明](docs/faq.md#permissions)。
-- **使用范围**。运行保护针对 Claude Desktop 和可选的 Claude Code。只用浏览器网页版、已有订阅或需要多台设备的用户，建议先向客服确认适用范围和费用。
-
-**[去商城查看套餐和价格，点击「联系客服」 ↗](https://www.beatclaude.com/products/8?utm_source=github&utm_medium=referral&utm_campaign=beat_claude&utm_content=plans)**
-
-咨询时可以直接复制这段话。
-
-> 我用 Windows / macOS，平时用 Claude Desktop / Claude Code，已有 / 还没有 Claude 订阅。想在自己的电脑上原生使用，哪个套餐适合我？是否包含网络、远程配置和后续支持？
+连接失败时，先按[网络自查清单](docs/guides/network-checklist.md)记录失败步骤。领卡、换机或使用问题可在 QQ 群 **`1134412536`** 咨询。另需人工配置或其他服务，可[前往商城咨询](https://www.beatclaude.com/products/8?utm_source=github&utm_medium=referral&utm_campaign=beat_claude&utm_content=readme)。
 
 本仓库提供产品说明和使用指南，未发布客户端源码。beat claude 是独立第三方工具，与 Anthropic 无隶属关系。

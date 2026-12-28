@@ -1,14 +1,28 @@
-# beat claude（打败claude） 购买前常见问题
+# beat claude（打败claude）常见问题
 
-[返回产品介绍](../README.md) · [前往商城查看套餐并联系客服 ↗](https://www.beatclaude.com/products/8?utm_source=github&utm_medium=referral&utm_campaign=beat_claude&utm_content=faq)
+[返回首页](../README.md) · [六篇技术教程](../README.md#guides) · [免费领卡与激活](../README.md#free)
+
+## 软件免费，为什么还要卡密？
+
+beat claude 桌面软件免费使用，仍需要激活卡来绑定设备和校验授权。在 QQ 搜索群号 **`1134412536`**，进群联系作者领取，无需购买套餐。卡密只用于 beat claude，不提供 Claude 登录权限，也不包含订阅、API 用量、网络或人工配置服务。
+
+## 领到卡密后，在哪里输入？
+
+当前客户端通过商城账号领取已分配的卡片。把注册邮箱私发给作者，确认发放后在客户端点「在浏览器中登录」，使用同一商城账号授权。返回「选择卡片」点击「刷新」，按尾号选中「可以激活」的卡片，阅读采集告知后决定是否激活。这个流程无需在群里发卡密，也无需把卡密粘贴到 Claude。
+
+若显示「已在其他设备激活」，请联系作者确认换机方式。若没有卡片，先检查浏览器是否自动登录了另一个商城账号。
+
+## 下载的安装包为什么还叫 JRAIKEY Desktop？
+
+软件已更名为 beat claude。截至 2026 年 12 月 28 日，[官网下载页](https://www.beatclaude.com/download?utm_source=github&utm_medium=referral&utm_campaign=beat_claude&utm_content=faq_download)提供的 Windows 和 macOS 1.3.1 安装包仍使用旧名称 JRAIKEY Desktop。请从官网选择系统对应的版本，菜单名称和可用功能以所安装的版本为准。
 
 ## “原生环境”指什么？需要买 VPS 吗？
 
 Claude Desktop 安装在自己的 Windows 或 Mac 上，Claude Code 在本机终端或编辑器里运行。你可以直接使用原来的项目目录和开发工具，无需另租 VPS 来承载桌面或项目。beat claude 是配套的环境配置和运行保护工具，使用 Claude 仍需要相应的账号和访问权限。
 
-## 一对一远程配置后，每天都要连接客服吗？
+## 日常使用需要客服远程连接吗？
 
-不需要。远程协助用于首次配置和约定的排障。平时你自己启动电脑和应用，不需要客服代操作。预约远程协助前，建议关闭无关窗口并确认服务范围，不要向他人发送密码、验证码或恢复密钥。
+不需要。如果另行预约了远程协助，可在首次配置或排障时使用。平时你自己启动电脑和应用，不需要客服代操作。预约远程协助前，建议关闭无关窗口并确认服务范围，不要向他人发送密码、验证码或恢复密钥。
 
 ## 在本机运行，是否意味着所有数据都留在本机？
 
@@ -40,11 +54,11 @@ Claude 仍需联网处理请求。你主动发给 Claude 的内容由相应服�
 
 1. 打开「Claude 运行保护」，看「拦截记录」里有没有对应时间的记录。没有记录时，先别把退出归因于运行保护。
 2. 如果记录显示出口 IP 变化，核对当时是否换了 Wi-Fi、切到热点，或网络软件发生了变化。
-3. 网络恢复后先做一次检查。若仍未通过，向商城客服提供系统版本、客户端版本和提示文字即可。不要公开发送完整 IP、卡密、代理链接、账号密码或原始日志。
+3. 网络恢复后先做一次检查。若仍未通过，可按[自查清单中的模板](guides/network-checklist.md)整理问题后在群里求助。不要公开发送完整 IP、卡密、代理链接、账号密码或原始日志。
 
 ## 我只在浏览器里用 Claude，适合吗？
 
-这里介绍的进程保护针对 Claude Desktop 和可选的 Claude Code。它不会替你关闭浏览器里的 Claude 网页。如果你只用网页版，建议先向客服确认是否需要这项服务。
+这里介绍的进程保护针对 Claude Desktop 和可选的 Claude Code。它不会替你关闭浏览器里的 Claude 网页。只使用网页版时，无需为了打开网页而安装 beat claude。
 
 <a id="permissions"></a>
 
@@ -56,7 +70,3 @@ Claude 仍需联网处理请求。你主动发给 Claude 的内容由相应服�
 - **记录与撤回**。本机拦截记录和商城诊断记录分开保存。商城诊断记录按告知保留 30 天，激活绑定和同意记录另行保存。撤回同意后，客户端功能将无法继续使用。操作前请关闭运行保护并保存工作。
 
 请在激活前阅读所安装版本的完整采集告知。公司管理的设备、依赖 Cowork 的工作环境或不能中断的长任务，建议先确认兼容性。
-
-## 购买后从哪里开始？
-
-在 [商城商品页](https://www.beatclaude.com/products/8?utm_source=github&utm_medium=referral&utm_campaign=beat_claude&utm_content=faq_purchase) 确认套餐和交付内容。拿到卡片后，从 [官网下载页](https://www.beatclaude.com/download?utm_source=github&utm_medium=referral&utm_campaign=beat_claude&utm_content=faq_download) 选择系统对应的安装包。安装后用下单的商城账号登录，选择卡片，阅读采集告知并激活，再进入「本机检测」查看结果。
