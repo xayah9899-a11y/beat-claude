@@ -1,69 +1,45 @@
-# Claude防封软件  ------  JRAIKEY Desktop
+# beat claude（打败claude） · Claude 运行保护
 
-**免费使用。加入 QQ 群 `1134412536`，联系作者领取卡密并开通激活卡。**
+**电脑从 Wi-Fi 切到手机热点，Claude 还在跑。你知道它的出口 IP 变了吗？**
 
-JRAIKEY Desktop 是一款claude环境配置与检测软件，是 Windows 网络出口诊断和本地环境管理工具。换了 Wi-Fi、VPN 或代理之后，可以一键查看商城这次看到的公网 IP，发现出口变化时也能回查设备历史。时区、系统语言、网卡和浏览器设置都可以在同一个软件里检查。
+beat claude 在 Windows 和 macOS 上检查网络出口。开启受控启动后，它会在启动 Claude 前检查网络，运行中持续复查。发现出口 IP 与预期不一致时，它会关闭受保护的 Claude 进程，并在本机留下原因和时间。
 
-[下载 Windows x64 安装包](https://www.jraikey.com/desktop) · [免费领取卡密](#免费领取卡密并激活) · [查看软件截图](#软件截图)
+## 客户用了多久？现在有多少账号在用？
 
-## 免费领取卡密并激活
+最早一批客户从 **2026 年 6 月** 持续使用这套方案到 **12 月**。从 **2026 年 11 月 12 日** 起，我们开始大规模部署。
 
-1. 在 QQ 搜索群号 **`1134412536`** 并加入，联系作者「领取 JRAIKEY 桌面软件卡密」。
-2. [注册或登录 JRAIKEY 商城](https://www.jraikey.com/)，将注册邮箱**私发给作者**。作者会将激活卡发放到该账号，并向你交付卡密。
-3. [下载安装 Windows x64 版](https://www.jraikey.com/desktop)。打开软件，点「登录」，在浏览器中使用同一个商城账号确认授权。
-4. 回到软件，在「选择卡片」页面选中「待激活」的卡片。阅读采集告知，点「同意采集并激活」，然后在「本机检测」查看首次结果。
+据团队统计，截至 **2026 年 12 月 28 日**，使用这套方案稳定运行的 Claude 账号包括 **200+ Pro、50+ Max、20+ Ultra**。我自己的电脑也在用这套方案运行 Claude Pro。
 
-激活通过软件内选卡完成。卡密请自行保存，售后核对时使用。每张卡绑定一台电脑。
+以上为实际使用规模，无法据此推算封号率。运行保护能处理检测到的网络异常，不能保证账号永不被封。
 
-## 主要功能
+**[去商城查看 Pro、Max、Ultra 套餐并咨询客服 ↗](https://www.beatclaude.com/products/8?utm_source=github&utm_medium=referral&utm_campaign=beat_claude&utm_content=readme)**　·　[购买前常见问题](docs/faq.md)
 
-- **网络出口诊断** — 查看本次上报的公网 IP，以及系统代理、TUN、代理模式和 IPv6 等信号。支持手动检测和周期上报。
-- **设备历史与 IP 告警** — 按设备查看历史诊断和本地环境。当商城看到的公网 IP 与卡片的预警 IP 不一致时，生成告警。
-- **本地环境设置** — 查看和配置 Windows 时区、语言、定位服务、网卡 IPv6，以及受支持浏览器的语言、WebRTC 和安全 DNS 设置。
-- **Claude 本机数据清理** — 在 Windows 上扫描受支持的 Claude Desktop 和 Claude Code 本地数据，按类别核对后可隔离备份或永久删除。隔离批次支持恢复到原位置。
+## 出口变了，软件会怎么处理？
 
-## 软件截图
+假设你在办公室启动了 Claude Desktop，后来电脑切到了手机热点。换网后，软件会重新检查。**如果确认出口 IP 已变化**，你会看到下面的提示。打开「拦截记录」可以查到时间、关闭了哪个程序，以及触发原因。
 
-以下界面使用演示账号、示例 IP 和示例文件路径。
+![受控启动界面示例，出口 IP 变化后 Claude Desktop 已关闭，本机保留一条拦截记录](assets/ended.png)
 
-### 本机检测
+等网络恢复后，点「只检查网络」就能先看结果，不会打开 Claude。再次点击「启动 Claude」时，软件会重新检查。
 
-![本机检测页面，显示预警 IP、实测 IP、上报时间和代理状态](screenshots/network-check.png)
+## 哪种保护方式适合你？
 
-<details>
-<summary>设备与历史</summary>
+- **习惯从原来的快捷方式打开 Claude Desktop**，可以选「基础保护」。软件会比对商城检测到的公网 IP 和卡片预设的 IP，检测异常时关闭 Claude。
+- **想在启动前就检查网络**，可以选「受控启动」。需要兼容的 Clash / mihomo 环境，开启后要从 beat claude 启动 Claude。
+- **还在终端或编辑器里用 Claude Code**，可以单独开启「同时保护 Claude Code」。触发保护时，正在执行的任务也会中断。长任务开始前请先保存工作。
 
-![设备与历史页面，显示示例设备和按时间排列的网络出口记录](screenshots/device-history.png)
+![受保护运行界面示例，当前选择受控启动，Claude Code 可以单独开启保护](assets/active.png)
 
-</details>
+两张图均由客户端界面组件配合模拟数据生成，用来说明操作过程。上面的账号规模来自团队实际使用统计。
 
-<details>
-<summary>IP 告警</summary>
+## 购买前先确认
 
-![IP 告警页面，显示正在告警和已经恢复的出口 IP 差异记录](screenshots/ip-alerts.png)
+客户端需要商城账号和有效卡片，每张卡绑定一台设备。请先确认所选套餐是否包含客户端授权、环境配置和后续支持。不同套餐的交付内容以商品页和客服确认为准。
 
-</details>
+**[查看套餐和价格 ↗](https://www.beatclaude.com/products/8?utm_source=github&utm_medium=referral&utm_campaign=beat_claude&utm_content=plans)**　·　[了解权限与数据采集](docs/faq.md#permissions)　·　[已有卡片，下载客户端 ↗](https://www.beatclaude.com/download?utm_source=github&utm_medium=referral&utm_campaign=beat_claude&utm_content=download)
 
-<details>
-<summary>浏览器设置</summary>
+进入商品页，点「联系客服」，可以直接问：
 
-![浏览器设置页面，可选语言、WebRTC 防护与安全 DNS](screenshots/browser-settings.png)
+> 我用的是 Windows / macOS，平时用 Claude Desktop / Claude Code，想了解哪款套餐包含桌面端授权，一台电脑怎么配置，换电脑时怎么处理？
 
-</details>
-
-<details>
-<summary>Claude 本机数据清理</summary>
-
-![Claude 本机数据清理页面，可查看扫描到的文件并选择隔离备份](screenshots/claude-cleanup.png)
-
-</details>
-
-## 诊断上报与授权
-
-同意采集后，软件会将诊断报告发送至 JRAIKEY 商城，用于在线许可校验和 IP 比对。报告包含上报时的网络状态、网卡及相关本地环境设置。实测 IP 对应**软件本次上报到商城的线路**。使用代理规则分流时，其他应用可能走不同线路。
-
-可在「本机检测 › 卡片与授权」查看完整采集告知和撤回授权，在「设备与历史」查看或删除诊断历史。选择「完全退出」即可停止上报。
-
-## 反馈与支持
-
-领卡、激活、换电脑或反馈问题，请在 **QQ 群 `1134412536`** 联系作者。反馈时附上软件版本、出问题的页面和脱敏截图，方便定位。
+本仓库提供产品说明和使用指南，客户端源码未在此发布。beat claude 是独立第三方工具，与 Anthropic 无隶属关系。
