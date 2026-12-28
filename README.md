@@ -1,3 +1,5 @@
+![beat claude 宣传封面：在 Windows 和 macOS 上原生使用 Claude Desktop 和 Claude Code](assets/social-preview.png)
+
 # beat claude（打败claude）｜在自己的电脑上原生使用 Claude
 
 **在 Windows 或 macOS 上，直接用官方 Claude Desktop 对话，在自己的项目目录里用 Claude Code 写代码。** 日常工作用的还是你熟悉的电脑、终端和编辑器，无需把项目搬到 VPS，也不用每天连远程桌面。
