@@ -2,7 +2,24 @@
 
 [返回首页](../README.md) · [六篇技术教程](../README.md#guides) · [免费领卡与激活](../README.md#free)
 
-## 软件免费，为什么还要卡密？
+[Claude 防封软件能做什么](#protection) · [封号和登录失败怎么区分](#status) · [账号被封如何申诉](#appeal) · [客户端闪退排查](#closed) · [权限与隐私](#permissions)
+
+<a id="start"></a>
+
+## Claude 官网、网页版、电脑版和 Claude Code 分别从哪里进入？
+
+- **Claude 网页版**直接访问 [claude.ai](https://claude.ai/)，无需安装桌面软件。
+- **Claude 电脑版**从 [Claude Desktop 官方下载页](https://claude.com/download)选择 Windows 或 macOS。想在桌面端看代码差异，可以跟着[桌面版使用教程](guides/desktop-vs-code.md)练习。
+- **Claude Code 命令行**按[本机安装教程](guides/native-setup.md)操作。安装后运行 `claude --version` 检查能否找到命令。
+- **beat claude** 是本仓库介绍的第三方辅助软件。[免费领卡与下载](../README.md#free)只用于这款工具。
+
+<a id="regions"></a>
+
+## 在国内怎么确认 Claude 能否使用？有中文教程就能开通吗？
+
+请先查看 [Anthropic 官方支持的国家和地区](https://www.anthropic.com/legal/supported-regions)，确认所在地是否在服务范围内，再核对账号或组织的产品权限。教程使用中文，软件在本地运行，这两点都不会改变服务的地区限制。若页面明确提示所在地区不受支持，请以官方政策为准。
+
+## beat claude 免费使用，为什么还要领卡密？
 
 beat claude 桌面软件免费使用，仍需要激活卡来绑定设备和校验授权。在 QQ 搜索群号 **`1134412536`**，进群联系作者领取，无需购买套餐。卡密只用于 beat claude，不提供 Claude 登录权限，也不包含订阅、API 用量、网络或人工配置服务。
 
@@ -16,7 +33,7 @@ beat claude 桌面软件免费使用，仍需要激活卡来绑定设备和校�
 
 软件已更名为 beat claude。截至 2026 年 12 月 28 日，[官网下载页](https://www.beatclaude.com/download?utm_source=github&utm_medium=referral&utm_campaign=beat_claude&utm_content=faq_download)提供的 Windows 和 macOS 1.3.1 安装包仍使用旧名称 JRAIKEY Desktop。请从官网选择系统对应的版本，菜单名称和可用功能以所安装的版本为准。
 
-## “原生环境”指什么？需要买 VPS 吗？
+## Claude 原生环境是什么？本机使用需要买 VPS 吗？
 
 Claude Desktop 安装在自己的 Windows 或 Mac 上，Claude Code 在本机终端或编辑器里运行。你可以直接使用原来的项目目录和开发工具，无需另租 VPS 来承载桌面或项目。beat claude 是配套的环境配置和运行保护工具，使用 Claude 仍需要相应的账号和访问权限。
 
@@ -32,9 +49,30 @@ Claude 仍需联网处理请求。你主动发给 Claude 的内容由相应服�
 
 「只检查网络」返回本次检测结果，不启动受控会话。「只用 Claude Code」通过检查后会开启受控会话，你再从本机终端或编辑器启动 Claude Code。若看不到这个按钮，请确认已选择「受控启动」并开启「同时保护 Claude Code」。
 
-## 担心 Claude 封号，运行保护能做什么？
+<a id="protection"></a>
 
-它能帮你发现网络出口发生了变化，并按你选择的保护方式关闭本机受保护的进程。它无法判断平台为什么限制某个账号，也无法恢复已经被停用的账号。
+## Claude 防封软件能防止账号被封吗？
+
+不能保证。大家说的「Claude 防封」往往涉及两个不同的问题。一个是自己的电脑换网后，能否及时发现出口 IP 变化。另一个是平台是否会限制账号。beat claude 可以监测前者，并按所选模式关闭受保护的本机进程。平台如何处理账号，只有平台能确认。
+
+例如，从办公室 Wi-Fi 切换到手机热点后，软件提示「出口 IP 已变化」并关闭 Claude Desktop。这条记录可以解释桌面窗口为什么消失，不能据此判断 Claude 账号被封，也不能说明切换网络就是封号原因。
+
+<a id="status"></a>
+
+## Claude 登录失败、403 报错和账号被封怎么区分？
+
+- **Claude 网页版正常，Claude Code 登录不上**。在原终端运行 `claude auth status --text`，自己核对登录状态和组织。再看[浏览器与命令行的网络差异](guides/connection-failed.md#proxy)，不要公开完整输出。
+- **出现 401、403、429 或请求超时**。先确认是哪项服务返回错误，查看响应里的授权、权限、限额或重试提示，并核对 [Claude 服务状态](https://status.claude.com/)。[按错误信息逐项检查](guides/connection-failed.md#errors)
+- **Claude Desktop 闪退或 Claude Code 任务中断**。先对照时间和本机[拦截记录](#closed)。如果有文件写入，重试前检查哪些修改已经保存。
+- **登录后明确显示账号已停用或收到官方停用通知**。保留通知原文，按下方官方流程处理。
+
+<a id="appeal"></a>
+
+## Claude 封号怎么办？账号被停用后如何申诉或申请解封？
+
+如果认为账号被误封，请用受影响的账号登录 [claude.ai](https://claude.ai/)，按 [Claude 官方申诉说明](https://support.claude.com/en/articles/8241253-safeguards-warnings-and-appeals)进入申诉表单。需要登录才能访问表单。建议写清收到通知的时间、当时正在进行的操作，以及你认为需要复核的具体事实。
+
+申诉结果由官方决定。beat claude 的 QQ 群可以协助排查本机软件问题，无法代为解除账号限制。不要把登录密码、验证码、Cookie 或恢复密钥交给声称能代办解封的人。
 
 ## 这些账号都是从 6 月开始用的吗？
 
@@ -42,7 +80,7 @@ Claude 仍需联网处理请求。你主动发给 Claude 的内容由相应服�
 
 截至 2026 年 12 月 28 日，团队统计的使用规模为 **200+ Pro、50+ Max、20+ Ultra**。各账号的使用时长不同，不能从这组数据推算封号率。
 
-## 为什么浏览器查到的 IP 和客户端显示的不一样？
+## Claude 网络检测时，为什么浏览器 IP 和客户端出口 IP 不一致？
 
 不同应用、不同网站的请求可能走不同线路。「本机检测」显示的是商城收到检测请求时看到的公网 IP。浏览器、Claude Desktop 和终端里的 Claude Code 可能使用不同的网络设置。一次检查通过，也不能证明之后每个请求的出口都相同。
 
@@ -50,7 +88,9 @@ Claude 仍需联网处理请求。你主动发给 Claude 的内容由相应服�
 
 在「Claude 运行保护」的受控启动界面里，点「只检查网络」不会启动 Claude。若有正在进行的工作，请先保存。开启受控启动本身会检查已运行的 Claude，检查失败时可能将它关闭。
 
-## Claude 突然关闭了，怎么排查？
+<a id="closed"></a>
+
+## Claude Desktop 突然关闭、Claude Code 异常退出，怎么排查？
 
 1. 打开「Claude 运行保护」，看「拦截记录」里有没有对应时间的记录。没有记录时，先别把退出归因于运行保护。
 2. 如果记录显示出口 IP 变化，核对当时是否换了 Wi-Fi、切到热点，或网络软件发生了变化。

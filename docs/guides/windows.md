@@ -4,7 +4,7 @@
 
 如果你在 Windows 里用 VS Code、PowerShell 和本地项目，可以直接在这个环境里运行 Claude Code。本文走 Windows 原生路径，无需先装 WSL。已有 WSL 工作流的读者请区分两个终端，Windows 中安装的版本和 Linux 环境里的版本要分别检查。
 
-## 第一步，在 PowerShell 里确认安装位置
+## 第一步，在 Windows PowerShell 中安装或检查 Claude Code
 
 从开始菜单打开普通权限的 PowerShell。以下命令在 PowerShell 中执行，不要粘贴进 Claude 对话框。
 
@@ -54,7 +54,7 @@ $lines = Get-Content -LiteralPath .\sample.txt
 
 结果为 `True`，说明文件中的三行内容符合预期。若为 `False`，运行 `Get-Content .\sample.txt` 看实际内容，再确认你是否接受了编辑请求。
 
-## 第三步，让编辑器和独立终端使用同一份安装
+## 第三步，排查 VS Code 终端找不到 claude 命令的问题
 
 如果独立 PowerShell 能用，编辑器内却提示找不到命令，先保存工作，完全退出并重新打开编辑器。接着在两个窗口分别执行下面三行。
 

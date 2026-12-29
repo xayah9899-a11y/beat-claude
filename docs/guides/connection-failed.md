@@ -4,7 +4,7 @@
 
 浏览器能打开 Claude 网页，只说明这个浏览器能访问那个页面。终端可能继承了旧的代理设置，登录授权可能没回到终端，模型请求也可能需要访问另一个服务地址。先记下失败发生在哪一步，再做对应检查。
 
-## 1. 先把「打不开」分成三种情况
+## 1. Claude Code 打不开、登录失败，还是发消息没反应？
 
 在出现问题的终端中运行，每行单独执行。
 
@@ -20,7 +20,9 @@ claude auth status --text
 
 登录状态输出可能含邮箱和组织信息，只需自己核对。命令用途见[官方 CLI 参考](https://code.claude.com/docs/en/cli-reference)。
 
-## 2. 只有某个终端失败，比较它们各自的环境
+<a id="proxy"></a>
+
+## 2. Claude Code 代理设置怎么查？比较编辑器和独立终端
 
 一个常见场景是刚打开的 PowerShell 能用，早上就启动的编辑器却一直超时。分别在两个窗口检查变量名，**不要打印整份环境变量或代理地址**。
 
@@ -42,14 +44,18 @@ env | cut -d= -f1 | grep -Ei '^(https?_proxy|no_proxy|anthropic_base_url|node_ex
 
 Claude Code 支持 HTTP 和 HTTPS 代理，`NO_PROXY` 会影响哪些目标直连。命令行不直接支持 SOCKS 代理。公司网络有统一配置时，请管理员核对代理和证书，避免自行覆盖组织设置。[官方网络配置说明](https://code.claude.com/docs/en/network-config)
 
-## 3. 根据第一条错误决定下一步
+<a id="errors"></a>
+
+## 3. Claude Code 报错排查｜DNS、连接超时、TLS、401、403 和 429
 
 - **`ENOTFOUND` 或域名解析失败**。先看报错里是哪一个主机名。使用官方直连服务时，Windows 可运行 `Resolve-DnsName api.anthropic.com`，macOS 可运行 `nslookup api.anthropic.com`。如果报错指向组织网关，请让管理员核对实际目标。能解析只说明查到了地址。
 - **`ETIMEDOUT` 或连接超时**。查看[服务状态页](https://status.claude.com/)中对应时段的记录。若使用直连，在 Windows 上可用 `Test-NetConnection api.anthropic.com -Port 443` 检查 TCP 连通性。它不验证登录、证书或模型权限，也无法模拟经代理转发的请求。
 - **证书或 TLS 错误**。先核对系统日期和时间，再向网络管理员确认是否需要组织的受信任证书。保留证书验证，不要在网上随意下载根证书。
 - **`401`、`403` 或 `429`**。先看错误来自官方服务、组织网关还是代理。分别核对登录状态、访问权限或用量限制。若响应明确给出重试时间，等到该时间再试。单个状态码不足以判断账号是否被停用。
 
-## 4. 如果窗口直接消失，查进程记录
+## 4. Claude Code 突然退出，是封号了吗？
+
+窗口消失本身无法说明账号状态。若看到官方停用通知，请查看[Claude 账号申诉流程](../faq.md#appeal)。若没有明确通知，先确认程序在本机发生了什么。
 
 启用了 beat claude 时，打开「Claude 运行保护」里的「拦截记录」，按时间查有没有对应的关闭动作。若没有，保留终端中第一条错误，再按[官方排障文档](https://code.claude.com/docs/en/troubleshooting)继续排查。
 
